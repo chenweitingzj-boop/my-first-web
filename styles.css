@@ -1,0 +1,612 @@
+:root {
+  --bg: #edf2f7;
+  --surface: #ffffff;
+  --border: #d1dce8;
+  --text: #1f2d3d;
+  --muted: #52606d;
+  --primary: #1060a6;
+  --primary-light: #d8e7fb;
+  --danger: #c53030;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-shell {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 18px;
+}
+
+.app-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.app-header h1 {
+  margin: 0 0 8px 0;
+  font-size: 26px;
+}
+
+.app-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.app-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav-button,
+.home-button,
+.primary-button {
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  padding: 12px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nav-button:hover,
+.home-button:hover,
+.primary-button:hover {
+  background: #0d4d86;
+}
+
+.nav-button.active {
+  background: #0d4d86;
+}
+
+main {
+  display: block;
+}
+
+.page-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.page-section h2 {
+  margin-top: 0;
+}
+
+.home-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.home-button {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.quote-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 6px 18px rgba(18, 52, 86, 0.06);
+}
+
+.quote-card h3 {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.quote-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text);
+}
+
+.quote-card ul li {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.app-footer {
+  margin-top: 12px;
+  padding: 18px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.patient-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 18px;
+  min-width: 760px;
+}
+
+.panel {
+  margin-top: 18px;
+  overflow-x: auto;
+}
+
+.patient-table th,
+.patient-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.patient-table tbody tr {
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.patient-table tbody tr:hover {
+  background: var(--primary-light);
+}
+
+.detail-box,
+.summary-detail,
+.handover-grid,
+.summary-list {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.detail-box {
+  min-height: 180px;
+}
+
+.panel {
+  margin-top: 18px;
+}
+
+.detail-panel {
+  margin-top: 24px;
+}
+
+.handover-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.handover-grid label {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.handover-grid input,
+.handover-grid textarea,
+.handover-grid select {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+}
+
+.handover-grid textarea,
+.handover-grid select {
+  min-height: 56px;
+}
+
+.handover-grid textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.risk-field {
+  border: 1px solid rgba(197, 48, 48, 0.35);
+  background: rgba(242, 222, 222, 0.7);
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.risk-field textarea {
+  border-color: rgba(197, 48, 48, 0.8);
+  background: #fff5f5;
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 48px;
+}
+
+.summary-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.detail-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.detail-actions.hidden {
+  display: none;
+}
+
+.summary-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.summary-card:hover {
+  background: var(--primary-light);
+}
+
+.preview-card {
+  margin-top: 22px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  background: #fff;
+}
+
+.quality-check-card {
+  margin-top: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  background: #fff;
+}
+
+.quality-check-content {
+  margin-top: 12px;
+}
+
+.quality-score {
+  font-weight: 700;
+  margin: 0 0 10px 0;
+}
+
+.quality-status {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.quality-status.complete {
+  background: #e6ffed;
+  color: #1f6f3e;
+  border: 1px solid #9ae6b4;
+}
+
+.quality-status.warn {
+  background: #fff7e6;
+  color: #8a6e2c;
+  border: 1px solid #f6d186;
+}
+
+.quality-status.high-risk {
+  background: #ffe6e6;
+  color: #9b2c2c;
+  border: 1px solid #f5a8a8;
+}
+
+.quality-check-card ul {
+  margin: 12px 0 0 18px;
+  color: var(--text);
+}
+
+.summary-item {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(100px, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+
+.summary-card .summary-meta {
+  margin-top: 8px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.summary-meta span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.preview-card h3 {
+  margin-top: 0;
+}
+
+.preview-content {
+  padding: 12px 0 0 0;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.polished-card {
+  margin-top: 12px;
+  border: 1px solid rgba(45, 50, 60, 0.06);
+  border-radius: 12px;
+  padding: 16px;
+  background: #fff;
+}
+
+.secondary-button {
+  background: #eef2f7;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.preview-actions {
+  margin-top: 10px;
+}
+
+.summary-item {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(100px, 1fr));
+  gap: 12px;
+  align-items: center;
+}
+
+.summary-meta {
+  margin-top: 8px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.summary-row {
+  display: contents;
+}
+
+.summary-label {
+  font-weight: 600;
+}
+
+.summary-card strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .app-shell {
+    padding: 14px;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .app-nav {
+    justify-content: center;
+  }
+
+  .home-actions {
+    grid-template-columns: repeat(2, minmax(140px, 1fr));
+  }
+
+  .quote-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .handover-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    font-size: 15px;
+  }
+
+  .app-shell {
+    padding: 12px;
+  }
+
+  .app-header {
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .app-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nav-button,
+  .home-button,
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .home-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .handover-grid,
+  .patient-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .handover-grid label,
+  .patient-form-grid label,
+  .filter-row label {
+    display: block;
+    width: 100%;
+  }
+
+  .handover-grid input,
+  .handover-grid textarea,
+  .handover-grid select,
+  .patient-form-grid input,
+  .patient-form-grid textarea,
+  .patient-form-grid select,
+  .filter-row input,
+  .filter-row select {
+    width: 100%;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+
+  .preview-card,
+  .polished-card,
+  .quality-check-card,
+  .summary-detail,
+  .detail-box,
+  .summary-card {
+    padding: 16px;
+  }
+
+  .summary-item {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-item div {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .patient-table {
+    min-width: 100%;
+  }
+
+  .panel {
+    overflow-x: auto;
+  }
+
+  .summary-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .patient-table,
+  .patient-table thead,
+  .patient-table tbody,
+  .patient-table tr,
+  .patient-table th,
+  .patient-table td {
+    display: block;
+  }
+
+  .patient-table thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+
+  .patient-table tr {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 16px;
+    padding: 16px;
+    background: #fff;
+  }
+
+  .patient-table td {
+    border: none;
+    position: relative;
+    padding-left: 45%;
+    margin-bottom: 12px;
+    white-space: normal;
+  }
+
+  .patient-table td:before {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    width: 38%;
+    padding-right: 10px;
+    white-space: nowrap;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .patient-table td:nth-of-type(1):before { content: '床号'; }
+  .patient-table td:nth-of-type(2):before { content: '姓名/代号'; }
+  .patient-table td:nth-of-type(3):before { content: '年龄'; }
+  .patient-table td:nth-of-type(4):before { content: '性别'; }
+  .patient-table td:nth-of-type(5):before { content: '科室'; }
+  .patient-table td:nth-of-type(6):before { content: '诊断'; }
+  .patient-table td:nth-of-type(7):before { content: '病情等级'; }
+  .patient-table td:nth-of-type(8):before { content: '操作'; }
+
+  .patient-table td:last-of-type {
+    padding-left: 16px;
+  }
+
+  .patient-table td > button {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .patient-table td > button:last-child {
+    margin-bottom: 0;
+  }
+}

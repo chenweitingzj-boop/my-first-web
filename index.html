@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>医交班系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>医交班系统</h1>
+        <p>适用于急诊/EICU的院内交班记录系统原型。</p>
+      </div>
+      <nav class="app-nav">
+        <button class="nav-button active" data-section="home">首页</button>
+        <button class="nav-button" data-section="patients">患者列表</button>
+        <button class="nav-button" data-section="handover">交班录入</button>
+        <button class="nav-button" data-section="summary">历史交班</button>
+        <button class="nav-button" data-section="tech">技术方案</button>
+        <button class="nav-button" data-section="quote">报价说明</button>
+      </nav>
+    </header>
+    <main>
+      <section id="home" class="page-section">
+        <h2>首页</h2>
+        <p>本演示原型用于向软件公司展示医交班系统的功能、开发建议和报价范围。</p>
+        <div class="home-actions">
+          <button class="home-button" data-section="patients">患者列表</button>
+          <button class="home-button" data-section="handover">交班录入</button>
+          <button class="home-button" data-section="quote">报价说明</button>
+        </div>
+      </section>
+
+      <section id="patients" class="page-section hidden">
+        <h2>患者列表</h2>
+        <div class="section-toolbar">
+          <p>模拟当前病区患者信息。点击患者查看详情。</p>
+          <button id="add-patient-button" class="primary-button">新增患者</button>
+        </div>
+        <div id="patient-form-card" class="patient-form-card hidden">
+          <h3 id="patient-form-title">新增患者</h3>
+          <div class="patient-form-grid">
+            <label>床号<input id="patient-bed-input" type="text" placeholder="例如 12" /></label>
+            <label>姓名/代号<input id="patient-name-input" type="text" placeholder="例如 代号A" /></label>
+            <label>年龄<input id="patient-age-input" type="number" min="0" placeholder="例如 65" /></label>
+            <label>性别<select id="patient-gender-input"><option value="男">男</option><option value="女">女</option><option value="未知">未知</option></select></label>
+            <label>科室<input id="patient-department-input" type="text" placeholder="例如 急诊 ICU" /></label>
+            <label>主要诊断<textarea id="patient-diagnosis-input" rows="2" placeholder="例如 重症肺炎"></textarea></label>
+            <label>病情等级<select id="patient-condition-input"><option value="一般">一般</option><option value="较重">较重</option><option value="危重">危重</option><option value="抢救中">抢救中</option></select></label>
+            <label>当前状态<textarea id="patient-status-input" rows="2" placeholder="例如 需气管插管、输液、观察"></textarea></label>
+          </div>
+          <div class="button-row">
+            <button id="patient-save-button" class="primary-button">保存患者</button>
+            <button id="patient-cancel-button" class="secondary-button">取消</button>
+          </div>
+        </div>
+        <div class="panel">
+          <table class="patient-table">
+            <thead>
+              <tr>
+                <th>床号</th>
+                <th>姓名/代号</th>
+                <th>年龄</th>
+                <th>性别</th>
+                <th>科室</th>
+                <th>主要诊断</th>
+                <th>病情等级</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="patient-table-body"></tbody>
+          </table>
+        </div>
+        <div class="panel detail-panel">
+          <h3>患者详情</h3>
+          <div id="patient-detail-content" class="detail-box">
+            <p>请点击上方患者行查看详细信息。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="handover" class="page-section hidden">
+        <h2>交班录入</h2>
+        <p>填写患者当前情况，生成交班记录。</p>
+        <div class="handover-grid">
+          <label>床号<input id="bed-input" type="text" placeholder="例如 12" /></label>
+          <label>姓名<input id="name-input" type="text" placeholder="例如 张三" /></label>
+          <label>科室<input id="department-input" type="text" placeholder="例如 急诊 ICU" /></label>
+          <label>交班时间<input id="shift-input" type="text" placeholder="例如 2026-06-26 08:00" /></label>
+          <label>交班医生<input id="handover-doctor-input" type="text" placeholder="例如 王医生" /></label>
+          <label>接班医生<input id="takeover-doctor-input" type="text" placeholder="例如 李医生" /></label>
+          <label>病情等级<select id="condition-input">
+            <option value="一般">一般</option>
+            <option value="较重">较重</option>
+            <option value="危重">危重</option>
+            <option value="抢救中">抢救中</option>
+          </select></label>
+          <label>诊断<textarea id="diagnosis-input" rows="2" placeholder="主要诊断"></textarea></label>
+          <label>生命体征<textarea id="vitals-input" rows="2" placeholder="血压、心率、呼吸等"></textarea></label>
+          <label>当前问题<textarea id="issues-input" rows="2" placeholder="患者当前存在的问题"></textarea></label>
+          <label>已处理措施<textarea id="actions-input" rows="2" placeholder="已采取的治疗或处理"></textarea></label>
+          <label>待办事项<textarea id="todo-input" rows="2" placeholder="需要继续跟进的项目"></textarea></label>
+          <label class="risk-field">风险提示<textarea id="risk-input" rows="2" placeholder="需要关注的风险点"></textarea></label>
+        </div>
+        <div class="button-row">
+          <button id="quality-check-button" class="secondary-button">交班质量检查</button>
+          <button id="simulate-voice-button" class="secondary-button">模拟语音输入</button>
+          <button id="load-sample-button" class="primary-button">加载模拟患者</button>
+          <button id="generate-summary-button" class="primary-button">生成交班总结</button>
+        </div>
+        <div id="quality-check-card" class="quality-check-card hidden">
+          <h3>交班质量检查结果</h3>
+          <div id="quality-check-content" class="quality-check-content">
+            <p class="quality-score">完整度评分：<span id="quality-score-value">-</span>/100</p>
+            <p class="quality-status" id="quality-status-value">等待检查</p>
+            <ul id="quality-missing-list"></ul>
+          </div>
+        </div>
+        <section id="voice-interface" class="voice-section">
+          <h3>语音识别接口预留</h3>
+          <p class="voice-status-text">当前状态：前端原型阶段，尚未接入真实语音识别 API。</p>
+          <div class="voice-button-row">
+            <button id="voice-start-button" class="secondary-button">开始录音</button>
+            <button id="voice-stop-button" class="secondary-button">停止录音</button>
+            <label class="file-upload-label">上传音频文件<input id="audio-upload-input" type="file" accept="audio/*" /></label>
+            <button id="simulate-speech-button" class="primary-button">模拟识别</button>
+          </div>
+          <div class="voice-info-row">
+            <div class="voice-output-card">
+              <h4>原始语音转文字结果</h4>
+              <div id="speech-raw-output" class="voice-output-text">暂无转写内容。</div>
+            </div>
+            <div class="voice-output-card">
+              <h4>结构化提取结果</h4>
+              <div id="speech-structured-output" class="voice-output-text">暂无结构化内容。</div>
+            </div>
+          </div>
+          <p class="audio-file-info" id="audio-file-info">未选择音频文件</p>
+        </section>
+        <div class="preview-card">
+          <h3>交班总结预览</h3>
+          <div id="handover-preview-content" class="preview-content">
+            <p>填写完成后点击“生成交班总结”，将在此显示规范交班记录。</p>
+          </div>
+          <div class="preview-actions">
+            <button id="polish-record-button" class="secondary-button">润色交班记录</button>
+          </div>
+        </div>
+        <div class="polished-card hidden">
+          <h3>润色后交班记录</h3>
+          <div id="polished-output" class="preview-content">
+            <p>点击“润色交班记录”后，在此显示更规范的医务用语交班内容。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="summary" class="page-section hidden">
+        <h2>历史交班</h2>
+        <div class="summary-header">
+          <p>查看已生成的模拟交班记录。</p>
+          <button id="clear-history-button" class="secondary-button">清空历史记录</button>
+        </div>
+        <div class="filter-row">
+          <label>床号<input id="filter-bed-input" type="text" placeholder="搜索床号" /></label>
+          <label>姓名/代号<input id="filter-name-input" type="text" placeholder="搜索姓名/代号" /></label>
+          <label>病情等级<select id="filter-condition-input"><option value="">全部</option><option value="一般">一般</option><option value="较重">较重</option><option value="危重">危重</option><option value="抢救中">抢救中</option></select></label>
+        </div>
+        <div id="summary-list" class="summary-list"></div>
+        <div class="summary-detail detail-box" id="summary-detail-content">
+          <p>请选择左侧记录以查看详细交班内容。</p>
+        </div>
+        <div class="detail-actions hidden" id="detail-actions">
+          <button id="copy-record-button" class="secondary-button">复制交班记录</button>
+          <button id="export-record-button" class="secondary-button">导出为 TXT</button>
+          <button id="edit-record-button" class="secondary-button">编辑记录</button>
+          <button id="delete-record-button" class="secondary-button">删除记录</button>
+        </div>
+      </section>
+
+      <section id="tech" class="page-section hidden">
+        <h2>技术方案</h2>
+        <p>本页面展示语音识别前端原型阶段的技术方案层次。</p>
+        <div class="tech-grid">
+          <div class="tech-card">
+            <h3>语音采集层</h3>
+            <ul>
+              <li>浏览器端：MediaRecorder API</li>
+              <li>移动端：原生录音能力</li>
+              <li>本阶段仅展示录音按钮占位</li>
+            </ul>
+          </div>
+          <div class="tech-card">
+            <h3>语音识别层</h3>
+            <ul>
+              <li>第三方语音识别 API</li>
+              <li>院内部署的语音识别模型</li>
+              <li>本阶段不接入真实识别服务</li>
+            </ul>
+          </div>
+          <div class="tech-card">
+            <h3>文本结构化层</h3>
+            <ul>
+              <li>将转写结果拆分为床号、诊断等字段</li>
+              <li>提取生命体征、问题、措施、待办和风险</li>
+              <li>填入交班表单，实现半自动录入</li>
+            </ul>
+          </div>
+          <div class="tech-card">
+            <h3>医学润色层</h3>
+            <ul>
+              <li>将结构化内容生成规范交班记录</li>
+              <li>提供润色入口，无需用户手动整理</li>
+            </ul>
+          </div>
+          <div class="tech-card">
+            <h3>数据存储层</h3>
+            <ul>
+              <li>正式版应使用医院内网服务器</li>
+              <li>权限控制和审计数据库保障安全</li>
+            </ul>
+          </div>
+          <div class="tech-card">
+            <h3>安全合规层</h3>
+            <ul>
+              <li>患者隐私脱敏</li>
+              <li>权限管理与日志审计</li>
+              <li>优先院内私有化部署</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="quote" class="page-section hidden">
+        <h2>报价说明 / 开发范围</h2>
+        <div class="quote-grid">
+          <div class="quote-card">
+            <h3>项目概述</h3>
+            <p><strong>项目名称：</strong>医交班系统</p>
+            <p><strong>应用场景：</strong>急诊/EICU/ICU医生交班记录</p>
+            <p><strong>核心目标：</strong>通过语音输入、结构化模板、医学润色和历史记录管理，提高医生交班效率和规范性</p>
+            <p><strong>当前版本：</strong>前端演示原型 V1.0</p>
+          </div>
+          <div class="quote-card">
+            <h3>当前原型已实现功能</h3>
+            <ul>
+              <li>首页导航</li>
+              <li>患者列表管理</li>
+              <li>新增、编辑、删除模拟患者</li>
+              <li>从患者列表进入交班录入</li>
+              <li>交班录入表单</li>
+              <li>模拟语音输入</li>
+              <li>语音识别接口预留</li>
+              <li>原始转写文本展示</li>
+              <li>结构化提取结果展示</li>
+              <li>自动填入交班字段</li>
+              <li>生成交班总结</li>
+              <li>润色交班记录</li>
+              <li>交班质量检查</li>
+              <li>风险缺项提醒</li>
+              <li>历史交班保存</li>
+              <li>历史记录搜索和筛选</li>
+              <li>历史记录编辑和删除</li>
+              <li>复制交班记录</li>
+              <li>导出 TXT</li>
+              <li>localStorage 本地保存</li>
+              <li>移动端适配</li>
+              <li>技术方案说明页面</li>
+            </ul>
+          </div>
+          <div class="quote-card">
+            <h3>正式版建议开发模块</h3>
+            <ul>
+              <li><strong>用户登录与权限管理</strong>：医生账号、科室管理员、系统管理员、角色权限控制</li>
+              <li><strong>患者信息管理</strong>：患者基本信息、床位管理、科室分组、病情等级、当前状态、与院内系统对接预留</li>
+              <li><strong>语音采集模块</strong>：浏览器录音、移动端录音、音频上传、录音状态显示、录音文件管理</li>
+              <li><strong>语音识别模块</strong>：第三方语音识别 API 或院内私有化模型、医学术语优化、识别结果人工校对</li>
+              <li><strong>交班结构化模块</strong>：提取床号、姓名、诊断、生命体征、当前问题、处理措施、待办事项、风险提示；支持急诊/EICU模板；缺失提醒</li>
+              <li><strong>医学润色模块</strong>：口语化内容整理为规范医学记录，保留原始转写和润色版本，支持医生人工确认</li>
+              <li><strong>交班质量控制模块</strong>：完整度评分、危重患者高风险缺项提醒、待办事项检查、风险提示检查、资料质控统计</li>
+              <li><strong>历史交班管理模块</strong>：按患者/床号/时间/病情等级查询、记录编辑、记录导出、操作留痕</li>
+              <li><strong>数据存储与后台管理</strong>：数据库、交班记录表、患者信息表、用户权限表、操作日志表、备份机制</li>
+              <li><strong>部署与安全合规</strong>：医院内网部署、隐私脱敏、权限管理、审计、加密传输、备份与恢复、避免数据外传</li>
+            </ul>
+          </div>
+          <div class="quote-card">
+            <h3>建议开发阶段</h3>
+            <ul>
+              <li>第一阶段：Web端 MVP，完成登录、患者管理、交班录入、历史记录、基础导出</li>
+              <li>第二阶段：接入真实语音识别，完成语音转文字和结构化提取</li>
+              <li>第三阶段：接入医学润色能力和交班质量控制</li>
+              <li>第四阶段：移动端适配、院内部署、权限和日志审计</li>
+              <li>第五阶段：与医院 HIS/EMR 系统对接，视医院接口条件决定</li>
+            </ul>
+          </div>
+          <div class="quote-card">
+            <h3>暂不纳入首期开发范围</h3>
+            <ul>
+              <li>不直接修改医院正式病历</li>
+              <li>不自动替代医生最终确认</li>
+              <li>不直接对接真实患者数据，除非医院信息科提供接口</li>
+              <li>不承诺语音识别百分百准确</li>
+              <li>不承诺 AI 自动生成内容可直接入病历</li>
+              <li>不做复杂统计大屏，除非后续单独开发</li>
+            </ul>
+          </div>
+          <div class="quote-card">
+            <h3>报价评估点</h3>
+            <ul>
+              <li>是否需要账号登录</li>
+              <li>是否需要多科室使用</li>
+              <li>是否需要真实语音识别</li>
+              <li>是否需要 AI 医学润色</li>
+              <li>是否需要医院内网部署</li>
+              <li>是否需要 HIS/EMR 对接</li>
+              <li>是否需要手机端或小程序</li>
+              <li>是否需要数据审计和权限管理</li>
+              <li>是否需要后期维护服务</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="app-footer">
+    <p>当前版本为前端演示原型，仅用于需求沟通和软件报价评估，不包含真实患者数据和真实接口调用。</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
